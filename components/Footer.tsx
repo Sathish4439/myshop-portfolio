@@ -1,6 +1,11 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Download, Instagram, ShieldCheck, Heart, Phone, Mail, MessageCircle } from "lucide-react";
+import { CITIES_REGISTRY } from "@/data/cities";
+import { TOOLS_REGISTRY } from "@/data/tools";
+import { TRADES_REGISTRY } from "@/data/trades";
+import { COMPETITORS_REGISTRY } from "@/data/competitors";
+import { GUIDES_REGISTRY } from "@/data/guides";
 
 export default function Footer() {
   return (
@@ -76,43 +81,83 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Product Links */}
+          {/* Shop Types */}
           <div className="space-y-3">
-            <div className="text-xs font-black uppercase text-white tracking-wider">Product</div>
+            <div className="text-xs font-black uppercase text-white tracking-wider">By Shop Type</div>
             <ul className="space-y-2 text-sm font-medium">
               <li><Link href="/maligai-kadai-billing-app" className="text-emerald-400 font-black hover:underline transition-colors flex items-center gap-1"><span>மளிகைக் கடை ஆப் 🛒</span><span className="text-[10px] bg-emerald-900/60 text-emerald-300 border border-emerald-700/50 px-1.5 py-0.2 rounded">தமிழ்</span></Link></li>
-              <li><Link href="/kirana-billing-app" className="hover:text-emerald-400 transition-colors">Kirana Billing App</Link></li>
-              <li><Link href="/#features" className="hover:text-emerald-400 transition-colors">POS Quick Billing</Link></li>
-              <li><Link href="/#features" className="hover:text-emerald-400 transition-colors">Camera Barcode</Link></li>
-              <li><Link href="/hardware" className="hover:text-emerald-400 transition-colors">Thermal Receipts</Link></li>
-              <li><Link href="/#features" className="hover:text-emerald-400 transition-colors">WhatsApp Khata</Link></li>
-              <li><Link href="/#features" className="hover:text-emerald-400 transition-colors">Inventory Alerts</Link></li>
+              <li><Link href="/kirana-billing-app" className="hover:text-emerald-400 transition-colors">Kirana Store Billing</Link></li>
+              {TRADES_REGISTRY.map((t) => (
+                <li key={t.slug}>
+                  <Link href={`/${t.slug}`} className="hover:text-emerald-400 transition-colors">
+                    {t.slug.replace(/-billing-(app|software)/, "").replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())} POS
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Resources & Hardware */}
+          {/* Free Browser Tools */}
           <div className="space-y-3">
-            <div className="text-xs font-black uppercase text-white tracking-wider">Resources</div>
+            <div className="text-xs font-black uppercase text-white tracking-wider">Free Shop Tools</div>
             <ul className="space-y-2 text-sm font-medium">
+              <li><Link href="/tools" className="text-emerald-400 font-bold hover:underline">All Free Tools →</Link></li>
+              {TOOLS_REGISTRY.map((tool) => (
+                <li key={tool.slug}>
+                  <Link href={`/tools/${tool.slug}`} className="hover:text-emerald-400 transition-colors">
+                    {tool.shortTitle}
+                  </Link>
+                </li>
+              ))}
+              <li><Link href="/hsn-code" className="hover:text-emerald-400 transition-colors">HSN Code List</Link></li>
+            </ul>
+          </div>
+
+          {/* Compare, Guides & Trust */}
+          <div className="space-y-3">
+            <div className="text-xs font-black uppercase text-white tracking-wider">Compare, Guides &amp; Trust</div>
+            <ul className="space-y-2 text-sm font-medium">
+              {COMPETITORS_REGISTRY.map((c) => (
+                <li key={c.slug}>
+                  <Link href={`/${c.slug}`} className="hover:text-emerald-400 transition-colors">
+                    {c.competitorName === "Top Indian POS Apps" ? "Best Kirana Apps (2026)" : `${c.competitorName} Alternative`}
+                  </Link>
+                </li>
+              ))}
+              {GUIDES_REGISTRY.slice(0, 2).map((g) => (
+                <li key={g.slug}>
+                  <Link href={`/guides/${g.slug}`} className="hover:text-emerald-400 transition-colors">
+                    {g.slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())}
+                  </Link>
+                </li>
+              ))}
               <li><Link href="/hardware" className="hover:text-emerald-400 transition-colors">Printer Guide 🖨️</Link></li>
               <li><Link href="/demo" className="hover:text-emerald-400 transition-colors">Live Web Simulator</Link></li>
-              <li><Link href="/#pricing" className="hover:text-emerald-400 transition-colors">Cost Calculator</Link></li>
-              <li><Link href="/#faq" className="hover:text-emerald-400 transition-colors">FAQ</Link></li>
-              <li><a href="https://www.instagram.com/myshop.billing/" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition-colors flex items-center gap-1.5"><Instagram className="w-4 h-4 text-emerald-400" /> Instagram @myshop.billing</a></li>
-            </ul>
-          </div>
-
-          {/* Legal & Compliance (Play Store Required) */}
-          <div className="space-y-3">
-            <div className="text-xs font-black uppercase text-white tracking-wider">Legal & Trust</div>
-            <ul className="space-y-2 text-sm font-medium">
+              <li><a href="https://www.instagram.com/myshop.billing/" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition-colors inline-flex items-center gap-1.5"><Instagram className="w-4 h-4 text-emerald-400" /> @myshop.billing</a></li>
               <li><Link href="/privacy" className="hover:text-emerald-400 transition-colors">Privacy Policy</Link></li>
               <li><Link href="/terms" className="hover:text-emerald-400 transition-colors">Terms of Service</Link></li>
-              <li><Link href="/account-deletion" className="hover:text-emerald-400 transition-colors flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-emerald-400" /> Data Deletion Portal</Link></li>
-              <li><span className="text-xs text-slate-500 font-mono">Package: com.sathishdev.myshop</span></li>
+              <li><Link href="/account-deletion" className="hover:text-emerald-400 transition-colors inline-flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-emerald-400" /> Data Deletion</Link></li>
             </ul>
           </div>
 
+        </div>
+
+        {/* Programmatic City Internal Links */}
+        <div className="py-6 border-b border-slate-800 space-y-2">
+          <div className="text-[11px] font-black uppercase tracking-wider text-slate-500">
+            Billing Software by City
+          </div>
+          <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs font-medium">
+            {CITIES_REGISTRY.map((city) => (
+              <Link
+                key={city.slug}
+                href={`/billing-software/${city.slug}`}
+                className="hover:text-emerald-400 transition-colors"
+              >
+                {city.city}
+              </Link>
+            ))}
+          </div>
         </div>
 
         {/* Bottom Bar */}

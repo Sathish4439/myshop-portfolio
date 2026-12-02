@@ -19,7 +19,7 @@ export default function Navbar() {
               100% Offline POS
             </span>
             <span className="hidden sm:inline text-slate-600">•</span>
-            <span className="hidden sm:inline text-slate-400 text-[11px] font-medium">Zero Subscriptions & Per-Bill Fees</span>
+            <span className="hidden sm:inline text-slate-400 text-[11px] font-medium">Free Counter Forever • Pro Cloud ₹49/mo</span>
           </div>
 
           <div className="flex items-center gap-4 text-xs font-semibold">
@@ -72,31 +72,31 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-6 text-sm font-bold text-slate-600">
+          <nav className="hidden md:flex items-center gap-5 text-sm font-bold text-slate-600">
             <Link
               href="/maligai-kadai-billing-app"
-              className="text-emerald-900 font-black flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-100/80 border border-emerald-300 hover:bg-emerald-200 transition-all text-xs uppercase tracking-wider"
+              className="text-emerald-900 font-black flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100/80 border border-emerald-300 hover:bg-emerald-200 transition-all text-xs uppercase tracking-wider"
             >
-              <span>மளிகைக் கடை ஆப் 🛒</span>
+              <span>தமிழ் ஆப் 🛒</span>
             </Link>
-            <Link href="/kirana-billing-app" className="hover:text-emerald-700 transition-colors">
-              Kirana Store
+            <Link href="/tools" className="hover:text-emerald-700 transition-colors">
+              Free Tools
             </Link>
-            <Link href="/#features" className="hover:text-emerald-700 transition-colors">
-              Features
+            <Link href="/best-kirana-billing-apps-india" className="hover:text-emerald-700 transition-colors">
+              Compare
             </Link>
             <Link href="/hardware" className="hover:text-emerald-700 transition-colors">
-              Printer Guide 🖨️
+              Printers
             </Link>
             <Link href="/demo" className="hover:text-emerald-700 transition-colors flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              Live Simulator
+              Live Demo
             </Link>
-            <Link href="/#pricing" className="hover:text-emerald-700 transition-colors">
-              Cost Comparison
+            <Link href="/#plans" className="hover:text-emerald-700 transition-colors">
+              Pricing
             </Link>
-            <Link href="/#faq" className="hover:text-emerald-700 transition-colors">
-              FAQ
+            <Link href="/guides" className="hover:text-emerald-700 transition-colors">
+              Guides
             </Link>
           </nav>
 
@@ -146,11 +146,11 @@ export default function Navbar() {
                 <span className="text-[10px] bg-emerald-200 text-emerald-900 px-2 py-0.5 rounded-full font-black">Free POS</span>
               </Link>
               <Link
-                href="/#features"
+                href="/tools"
                 onClick={() => setMobileMenuOpen(false)}
                 className="px-3 py-2 rounded-lg hover:bg-emerald-50"
               >
-                Features
+                Free Shop Tools (QR, GST, HSN)
               </Link>
               <Link
                 href="/hardware"
@@ -167,18 +167,25 @@ export default function Navbar() {
                 Live Simulator (Try Now)
               </Link>
               <Link
-                href="/#pricing"
+                href="/best-kirana-billing-apps-india"
                 onClick={() => setMobileMenuOpen(false)}
                 className="px-3 py-2 rounded-lg hover:bg-emerald-50"
               >
-                Savings Calculator
+                Compare Apps (Vyapar / Khatabook)
               </Link>
               <Link
-                href="/#faq"
+                href="/#plans"
                 onClick={() => setMobileMenuOpen(false)}
                 className="px-3 py-2 rounded-lg hover:bg-emerald-50"
               >
-                FAQ
+                Plans &amp; Savings
+              </Link>
+              <Link
+                href="/guides"
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-3 py-2 rounded-lg hover:bg-emerald-50"
+              >
+                Shopkeeper Guides
               </Link>
             </nav>
 

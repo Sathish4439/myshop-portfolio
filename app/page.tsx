@@ -1,17 +1,27 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Download, CheckCircle2, ShieldCheck, Sparkles, QrCode, ArrowRight, Zap, Star } from "lucide-react";
+import { Download, Sparkles, ArrowRight, Star, Calculator, Wrench } from "lucide-react";
 import Hero from "@/components/Hero";
+import TrustMarquee from "@/components/TrustMarquee";
 import FeaturesGrid from "@/components/FeaturesGrid";
+import OfflineSimulator from "@/components/OfflineSimulator";
+import CustomerOutputsShowcase from "@/components/CustomerOutputsShowcase";
+import ShopVerticalTabs from "@/components/ShopVerticalTabs";
+import CsvImportShowcase from "@/components/CsvImportShowcase";
+import PricingTiers from "@/components/PricingTiers";
 import CostCalculator from "@/components/CostCalculator";
 import PrinterSpotlight from "@/components/PrinterSpotlight";
 import FaqSection from "@/components/FaqSection";
+import { PLAY_STORE_URL, SUPPORT_WHATSAPP_URL } from "@/lib/constants";
 
 export default function HomePage() {
   return (
     <>
       {/* 1. Hero Section */}
       <Hero />
+
+      {/* 1b. Capability Trust Marquee */}
+      <TrustMarquee />
 
       {/* 2. Trust & Social Proof Bar */}
       <section className="bg-slate-900 border-y border-slate-800 py-6 sm:py-8 text-white">
@@ -58,7 +68,20 @@ export default function HomePage() {
       {/* 3. Features Deep Dive */}
       <FeaturesGrid />
 
-      {/* 4. Cost Comparison Calculator */}
+      {/* 3b. Interactive Offline SQLite & Outbox Simulator */}
+      <OfflineSimulator />
+
+      {/* 3c. What Lands in Your Customer's Hand (Receipt, GST, WhatsApp, Online Store) */}
+      <CustomerOutputsShowcase />
+
+      {/* 3d. Shop Vertical Tabs (Kirana, Supermarket, Bakery, Fruits/Veg, Pharmacy) */}
+      <ShopVerticalTabs />
+
+      {/* 3e. CSV/Excel Zero-Retyping Import Preview */}
+      <CsvImportShowcase />
+
+      {/* 4. Transparent Pricing Tiers & Hardware Cost Comparison */}
+      <PricingTiers />
       <section id="pricing">
         <CostCalculator />
       </section>
@@ -66,8 +89,72 @@ export default function HomePage() {
       {/* 5. Bluetooth Printer Compatibility Spotlight */}
       <PrinterSpotlight />
 
+      {/* 5b. Free Shopkeeper Browser Tools Banner */}
+      <section className="py-16 bg-emerald-50 border-y border-emerald-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-8">
+          <div className="space-y-2 max-w-2xl text-center lg:text-left">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-emerald-900 font-black text-xs uppercase tracking-wider border border-emerald-300">
+              <Wrench className="w-3.5 h-3.5 text-emerald-600" /> FREE SHOPKEEPER TOOLS
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
+              Free GST, UPI QR, Kirana Bill &amp; Barcode Tools in Your Browser
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 font-medium">
+              No sign-up required. Generate printable counter UPI QR standees, GST tax invoices, HSN lookups, and A4 barcode sticker sheets instantly.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
+            <Link
+              href="/tools/upi-qr-code-generator"
+              className="px-5 py-3 rounded-xl bg-white hover:bg-emerald-100 border border-emerald-300 text-emerald-900 font-extrabold text-xs sm:text-sm shadow-sm"
+            >
+              UPI QR Standee Maker
+            </Link>
+            <Link
+              href="/tools/kirana-bill-format"
+              className="px-5 py-3 rounded-xl bg-white hover:bg-emerald-100 border border-emerald-300 text-emerald-900 font-extrabold text-xs sm:text-sm shadow-sm"
+            >
+              Kirana Bill Maker
+            </Link>
+            <Link
+              href="/tools"
+              className="px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs sm:text-sm shadow-md inline-flex items-center gap-2"
+            >
+              <Calculator className="w-4 h-4" />
+              <span>Explore All 8 Free Tools</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* 6. Frequently Asked Questions */}
       <FaqSection />
+
+      {/* 6b. Merchant Story Callout */}
+      <section className="py-12 bg-white border-b border-slate-200">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6 bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200">
+          <div className="space-y-1 text-center sm:text-left">
+            <div className="text-xs font-black uppercase tracking-wider text-emerald-700">
+              BUILT WITH REAL KIRANA OWNERS
+            </div>
+            <h3 className="text-xl font-black text-slate-900">
+              Using MyShop at your shop counter? Share your store story!
+            </h3>
+            <p className="text-sm text-slate-600 font-medium">
+              Send us a quick photo of your counter or Bluetooth printer setup and get featured with free Pro onboarding assistance.
+            </p>
+          </div>
+          <a
+            href={SUPPORT_WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-6 py-3 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-black text-xs sm:text-sm shadow shrink-0"
+          >
+            Share on WhatsApp →
+          </a>
+        </div>
+      </section>
 
       {/* 7. Final High-Impact Conversion CTA */}
       <section className="py-20 relative overflow-hidden bg-gradient-to-br from-emerald-900 via-slate-900 to-slate-950 text-white">

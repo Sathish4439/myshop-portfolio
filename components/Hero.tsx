@@ -15,7 +15,7 @@ export default function Hero() {
             {/* Trust Pill */}
             <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-extrabold text-[11px] sm:text-sm uppercase tracking-wider mb-6 max-w-full mx-auto lg:mx-0 shadow-sm text-center">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
-              <span>100% OFFLINE GROCERY &amp; MALIGAI KADAI POS</span>
+              <span>FREE FOREVER COUNTER • WORKS 100% OFFLINE • TAMIL &amp; ENGLISH</span>
             </div>
 
             {/* Main Headline */}
@@ -92,10 +92,10 @@ export default function Hero() {
                 <Zap className="w-4 h-4 text-emerald-600 fill-emerald-600" /> 100% Offline (SQLite)
               </span>
               <span className="flex items-center gap-1.5 text-emerald-800">
-                <ShieldCheck className="w-4 h-4 text-emerald-600" /> Zero Monthly Subscription
+                <ShieldCheck className="w-4 h-4 text-emerald-600" /> Free Counter • Pro ₹49/mo
               </span>
               <span className="flex items-center gap-1.5 text-slate-700">
-                <Sparkles className="w-4 h-4 text-amber-500 fill-amber-500" /> Made for Android
+                <Sparkles className="w-4 h-4 text-amber-500 fill-amber-500" /> No Hardware Needed
               </span>
             </div>
 

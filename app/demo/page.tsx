@@ -55,8 +55,48 @@ export default function DemoPage() {
   const [isScanning, setIsScanning] = useState(false);
   const [paymentMode, setPaymentMode] = useState<"CASH" | "UPI" | "KHATA">("CASH");
   const [billGenerated, setBillGenerated] = useState(false);
+  const [isEstimate, setIsEstimate] = useState(false);
+  const [gstEnabled, setGstEnabled] = useState(false);
+  const [heldCart, setHeldCart] = useState<CartItem[] | null>(null);
+  const [looseRate] = useState(120); // ₹120/kg sample loose sugar
+  const [looseAmount, setLooseAmount] = useState("50");
   const [invoiceNumber] = useState("INV-" + Math.floor(1000 + Math.random() * 9000));
   const [showWhatsAppModal, setShowWhatsAppModal] = useState(false);
+
+  const addLooseWeightByRupees = () => {
+    const amt = parseFloat(looseAmount);
+    if (!amt || amt <= 0) return;
+    const kg = Number((amt / looseRate).toFixed(3));
+    const looseId = `loose-${amt}`;
+    setCart((prev) => [
+      ...prev,
+      {
+        id: looseId,
+        name: `Loose Sugar (${kg} kg @ ₹${looseRate}/kg)`,
+        tamilName: `சர்க்கரை (${kg} கிலோ)`,
+        price: Math.round(amt),
+        barcode: "LOOSE-WT",
+        category: "Loose Grains",
+        unit: `${kg} kg`,
+        qty: 1,
+      },
+    ]);
+    setBillGenerated(false);
+  };
+
+  const holdCurrentCart = () => {
+    if (cart.length === 0) return;
+    setHeldCart(cart);
+    setCart([]);
+    setBillGenerated(false);
+  };
+
+  const recallHeldCart = () => {
+    if (!heldCart) return;
+    setCart(heldCart);
+    setHeldCart(null);
+    setBillGenerated(false);
+  };
 
   // Cart operations
   const addToCart = (product: Product) => {
@@ -111,6 +151,8 @@ export default function DemoPage() {
   };
 
   const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const gstAmount = gstEnabled ? Number((subtotal * 0.05).toFixed(2)) : 0;
+  const grandTotal = Number((subtotal + gstAmount).toFixed(2));
   const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
 
   return (
@@ -195,6 +237,35 @@ export default function DemoPage() {
               )}
             </div>
 
+            {/* Loose Weight / Rupee-Amount Quick Billing (Kirana Mode) */}
+            <div className="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div>
+                <div className="text-xs font-black uppercase tracking-wider text-emerald-700">
+                  Smart Weight Mode (Loose Sugar ₹120/kg)
+                </div>
+                <p className="text-xs text-slate-600 font-medium mt-0.5">
+                  Customer asks for &ldquo;₹50 sugar&rdquo;? Enter rupees to auto-calculate exact weight.
+                </p>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <input
+                  type="number"
+                  min={1}
+                  value={looseAmount}
+                  onChange={(e) => setLooseAmount(e.target.value)}
+                  aria-label="Loose item amount in rupees"
+                  className="w-24 px-3 py-2 rounded-xl border border-slate-300 text-sm font-black text-slate-900"
+                />
+                <button
+                  type="button"
+                  onClick={addLooseWeightByRupees}
+                  className="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-black"
+                >
+                  + Add ₹{looseAmount || 0} ({((parseFloat(looseAmount) || 0) / looseRate).toFixed(2)} kg)
+                </button>
+              </div>
+            </div>
+
             {/* Quick Add Product Catalog */}
             <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
               <div className="flex items-center justify-between mb-4">
@@ -249,9 +320,29 @@ export default function DemoPage() {
                   <ShoppingBag className="w-5 h-5 text-emerald-600" />
                   <span className="font-black text-slate-900 text-base">Active Cart</span>
                 </div>
-                <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">
-                  {totalItems} items
-                </span>
+                <div className="flex items-center gap-2">
+                  {heldCart ? (
+                    <button
+                      type="button"
+                      onClick={recallHeldCart}
+                      className="text-[11px] font-black px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300"
+                    >
+                      Recall Held ({heldCart.length})
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled={cart.length === 0}
+                      onClick={holdCurrentCart}
+                      className="text-[11px] font-black px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 disabled:opacity-40"
+                    >
+                      Hold Cart
+                    </button>
+                  )}
+                  <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">
+                    {totalItems} items
+                  </span>
+                </div>
               </div>
 
               {cart.length === 0 ? (
@@ -301,9 +392,21 @@ export default function DemoPage() {
 
               {/* Total & Payment Modes */}
               <div className="pt-4 border-t border-slate-100 space-y-4">
+                <div className="flex items-center justify-between text-xs font-bold text-slate-600">
+                  <label className="inline-flex items-center gap-2 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={gstEnabled}
+                      onChange={(e) => setGstEnabled(e.target.checked)}
+                      className="rounded border-slate-300 text-emerald-600"
+                    />
+                    <span>Include 5% GST (2.5% CGST + 2.5% SGST)</span>
+                  </label>
+                  {gstEnabled && <span>₹{gstAmount.toFixed(2)}</span>}
+                </div>
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Grand Total</span>
-                  <span className="text-2xl font-black text-slate-900">₹ {subtotal}</span>
+                  <span className="text-2xl font-black text-slate-900">₹ {grandTotal}</span>
                 </div>
 
                 {/* Payment Mode Selector */}
@@ -342,15 +445,30 @@ export default function DemoPage() {
                   </button>
                 </div>
 
-                {/* Complete Bill / Print Slip Button */}
-                <button
-                  disabled={cart.length === 0}
-                  onClick={() => setBillGenerated(true)}
-                  className="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white font-black text-sm uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 transition-all"
-                >
-                  <Printer className="w-4 h-4" />
-                  <span>Generate Bill & Print Slip</span>
-                </button>
+                {/* Complete Bill / Print Slip & Estimate Buttons */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <button
+                    disabled={cart.length === 0}
+                    onClick={() => {
+                      setIsEstimate(false);
+                      setBillGenerated(true);
+                    }}
+                    className="sm:col-span-2 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white font-black text-sm uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 transition-all"
+                  >
+                    <Printer className="w-4 h-4" />
+                    <span>Charge &amp; Print</span>
+                  </button>
+                  <button
+                    disabled={cart.length === 0}
+                    onClick={() => {
+                      setIsEstimate(true);
+                      setBillGenerated(true);
+                    }}
+                    className="py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-800 font-extrabold text-xs border border-slate-300"
+                  >
+                    Save Estimate
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -390,16 +508,32 @@ export default function DemoPage() {
                 {/* Summary */}
                 <div className="py-3 border-b border-dashed border-slate-300 space-y-1">
                   <div className="flex justify-between font-bold">
+                    <span>Document Type:</span>
+                    <span className="uppercase">{isEstimate ? "ESTIMATE / QUOTATION" : "TAX / POS BILL"}</span>
+                  </div>
+                  <div className="flex justify-between font-bold">
                     <span>Total Items:</span>
                     <span>{totalItems}</span>
                   </div>
+                  {gstEnabled && (
+                    <>
+                      <div className="flex justify-between text-[11px] text-slate-600">
+                        <span>CGST (2.5%):</span>
+                        <span>₹{(gstAmount / 2).toFixed(2)}</span>
+                      </div>
+                      <div className="flex justify-between text-[11px] text-slate-600">
+                        <span>SGST (2.5%):</span>
+                        <span>₹{(gstAmount / 2).toFixed(2)}</span>
+                      </div>
+                    </>
+                  )}
                   <div className="flex justify-between font-bold">
                     <span>Payment Mode:</span>
                     <span className="uppercase text-emerald-700">{paymentMode}</span>
                   </div>
                   <div className="flex justify-between text-sm font-black text-slate-950 pt-1">
                     <span>NET AMOUNT:</span>
-                    <span>₹ {subtotal}.00</span>
+                    <span>₹ {grandTotal.toFixed(2)}</span>
                   </div>
                 </div>
 

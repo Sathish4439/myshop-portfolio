@@ -24,10 +24,10 @@ export default function CostCalculator() {
       highlight: false,
     },
     {
-      item: "Software License / Annual Renewal",
+      item: "Software License / Annual Plan",
       traditional: "₹ 5,000 – ₹ 12,000 / year",
-      vyapar: "₹ 4,000 – ₹ 8,000 / year",
-      myshop: "₹ 0 (100% Free Forever)",
+      vyapar: "₹ 3,799 – ₹ 4,399 / year",
+      myshop: "₹ 0 Free Counter (Pro Cloud ₹490/yr)",
       highlight: true,
     },
     {

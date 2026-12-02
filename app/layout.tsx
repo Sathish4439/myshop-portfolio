@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://myshop.sathishdev.in"),
   title: "Free Grocery Billing App for Android — MyShop POS | 100% Offline",
   description:
-    "Free grocery billing app for kirana, maligai kadai & provision stores. 100% offline Android POS, camera barcode scanner, Bluetooth thermal receipt printing, digital khata & WhatsApp reminders. Zero subscription. Download free on Play Store.",
+    "Free offline grocery billing app for kirana, maligai kadai & provision stores. Offline Android POS, camera barcode scanner, Bluetooth thermal receipt printing, digital khata & WhatsApp reminders. Free counter plan forever with optional ₹49/mo Pro Cloud backup.",
   keywords: [
     "மளிகைக் கடை பில்லிங் ஆப்",
     "maligai kadai billing app",
@@ -205,10 +205,10 @@ export default function RootLayout({
       },
       {
         "@type": "Question",
-        "name": "Are there any monthly subscription fees or hidden charges?",
+        "name": "Is MyShop free or is there a paid plan?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Zero. MyShop is 100% free to download and use on Android. There are no monthly subscriptions, no per-bill commission fees, and no renewal charges."
+          "text": "MyShop offers a Free Counter plan (₹0 forever) with offline POS billing, phone camera barcode scanning, Bluetooth thermal receipt printing, and customer khata with WhatsApp reminders. An optional MyShop Pro plan (₹49/month or ₹490/year with a 30-day free trial) adds automatic cloud backup, detailed Profit & Loss analytics, batch expiry alerts, and priority support."
         }
       },
       {
@@ -271,21 +271,25 @@ export default function RootLayout({
         <Footer />
         <MobileStickyInstallBar />
         <FloatingSupportWidget />
-        {/* Google Analytics 4 */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-PLACEHOLDER"
-          strategy="afterInteractive"
-        />
-        <Script id="ga4-init" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-PLACEHOLDER', {
-              page_path: window.location.pathname,
-            });
-          `}
-        </Script>
+        {/* Google Analytics 4 (loaded only when NEXT_PUBLIC_GA_ID is configured) */}
+        {process.env.NEXT_PUBLIC_GA_ID ? (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}', {
+                  page_path: window.location.pathname,
+                });
+              `}
+            </Script>
+          </>
+        ) : null}
       </body>
     </html>
   );

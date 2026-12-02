@@ -16,8 +16,8 @@ export default function FaqSection() {
       a: "No! MyShop uses your Android phone's built-in camera as a high-speed barcode scanner. It detects standard grocery barcodes in 0.2 seconds and auto-adds items into the cart, saving you ₹3,000+ on external hardware.",
     },
     {
-      q: "Are there any monthly subscription fees or hidden renewal charges?",
-      a: "Zero. MyShop is 100% free to download and use on Android. There are no monthly subscriptions, no per-bill commission fees, and no renewal charges.",
+      q: "Is MyShop free or are there paid subscription plans?",
+      a: "MyShop's Core Counter plan is ₹0 forever — offline POS billing, phone camera barcode scanning, Bluetooth thermal printing, and customer khata with WhatsApp reminders are free with no hardware cost. Optional MyShop Pro (₹49/month or ₹490/year with a 30-day free trial) unlocks automatic cloud backup, Profit & Loss reports, batch expiry tracking, and priority support.",
     },
     {
       q: "Which Bluetooth thermal printers are compatible with MyShop?",
