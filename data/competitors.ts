@@ -29,9 +29,9 @@ export const COMPETITORS_REGISTRY: CompetitorPageData[] = [
     title: "Looking for a Faster, Lower-Cost Vyapar Alternative for Kirana POS?",
     subtitle:
       "MyShop puts your counter first: Free Forever Android billing with camera barcode scanning, Bluetooth thermal receipts, loose-weight math, and ₹49/mo optional Pro Cloud backup.",
-    seoTitle: "Free Vyapar Alternative for Kirana & Grocery Shops | MyShop POS",
+    seoTitle: "Free Vyapar Alternative for Kirana Shops | MyShop POS",
     seoDescription:
-      "Compare MyShop vs Vyapar for Indian grocery & kirana shops. Save thousands on annual renewals with MyShop's Free Counter plan and 3-second mobile barcode POS.",
+      "Compare MyShop vs Vyapar for Indian grocery & kirana shops. Save on annual renewals with MyShop's Free Counter plan and 3-second mobile barcode POS.",
     keywords: ["vyapar alternative free", "myshop vs vyapar", "kirana billing app cheaper than vyapar"],
     painPoints: [
       { title: "High Annual Renewal Pricing", desc: "Desktop + mobile plans cost ₹3,799–₹4,399/year on renewal." },
@@ -70,9 +70,9 @@ export const COMPETITORS_REGISTRY: CompetitorPageData[] = [
     title: "More Than Just an Udhaar Register: POS Billing + Stock + Khata Together.",
     subtitle:
       "Stop entering bills twice. With MyShop, every credit sale automatically updates stock, prints a thermal slip, and logs the customer's udhaar balance with 1-tap WhatsApp reminders.",
-    seoTitle: "Best Khatabook Alternative with Barcode Billing & Inventory | MyShop POS",
+    seoTitle: "Khatabook Alternative with Barcode Billing | MyShop POS",
     seoDescription:
-      "Upgrade from manual khata entries to MyShop POS: automatic credit ledger updates on every sale, phone camera barcode billing, thermal print, and low-stock alerts.",
+      "Upgrade from manual khata to MyShop POS: auto credit updates on every sale, phone camera barcode billing, thermal receipts, and low-stock alerts.",
     keywords: ["khatabook alternative", "udhaar app with billing and stock", "myshop vs khatabook"],
     painPoints: [
       { title: "Double Data Entry", desc: "Credit ledger apps only record the total ₹ amount—you still miss itemized bills and stock deduction." },
@@ -106,7 +106,7 @@ export const COMPETITORS_REGISTRY: CompetitorPageData[] = [
     title: "A True Offline-First myBillBook Alternative with a Free Counter Plan.",
     subtitle:
       "myBillBook charges ₹3,490–₹6,840/year with no permanent free tier. MyShop gives small shops unlimited offline Android POS, camera barcodes, and khata for ₹0.",
-    seoTitle: "Free myBillBook Alternative with Offline POS & Thermal Print | MyShop",
+    seoTitle: "Free myBillBook Alternative (Offline POS) | MyShop",
     seoDescription:
       "Compare MyShop vs myBillBook: permanent Free Counter POS, 100% offline SQLite billing, ₹490/year Pro Cloud plan vs myBillBook's ₹3,490+/year subscription.",
     keywords: ["mybillbook alternative free", "offline billing app vs mybillbook", "myshop vs mybillbook"],
@@ -142,7 +142,7 @@ export const COMPETITORS_REGISTRY: CompetitorPageData[] = [
     title: "Best Kirana & Grocery Billing Apps in India (2026 Comparison).",
     subtitle:
       "An honest side-by-side comparison of MyShop, KhazanaPOS, Vyapar, myBillBook, Khatabook, and Zoho POS on offline speed, hardware cost, and yearly pricing.",
-    seoTitle: "Best Kirana & Grocery Billing Apps in India (2026 Price & Feature Comparison)",
+    seoTitle: "Best Kirana Billing Apps in India (2026) | MyShop",
     seoDescription:
       "Compare the best grocery billing and kirana POS apps in India: MyShop vs KhazanaPOS vs Vyapar vs myBillBook vs Khatabook vs Zoho POS.",
     keywords: ["best kirana billing app india", "best grocery pos software 2026", "free billing app comparison india"],

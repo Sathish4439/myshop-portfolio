@@ -6,9 +6,9 @@ import { PLAY_STORE_URL, SITE_URL } from "@/lib/constants";
 import { buildBreadcrumbSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Free Retail Shop Tools: GST Invoice, UPI QR Standee, HSN Finder & Barcode Maker | MyShop",
+  title: "Free Kirana Shop Tools: GST, UPI QR, HSN | MyShop",
   description:
-    "8 free browser tools for Indian kirana, supermarket, and retail store owners: UPI QR standee maker, GST invoice generator, Kirana bill format, GST calculator, GSTIN validator, HSN finder, and barcode label generator.",
+    "8 free browser tools for Indian shopkeepers: UPI QR standee maker, GST invoice builder, GST calculator, GSTIN validator, HSN finder & barcode maker.",
   alternates: {
     canonical: `${SITE_URL}/tools`,
   },

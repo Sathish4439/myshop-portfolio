@@ -1,0 +1,40 @@
+# MyShop Billing & POS — Offline Android Kirana & Grocery Store Billing App
+
+> MyShop POS (`https://myshop.sathishdev.in`) is a 100% offline-first Android billing, barcode scanning, Bluetooth thermal printing, inventory, and digital khata app built by SathishDev for Indian grocery stores, kirana shops, maligai kadais, supermarkets, bakeries, and vegetable markets.
+
+## Core Product Highlights
+- **100% Offline SQLite Engine**: Works reliably with zero internet connection for checkout, product search, stock deduction, GST calculations, and receipt printing.
+- **Zero-Hardware Camera Barcode Billing**: Instant EAN-13 / UPC / QR scanning using the Android phone camera, plus support for external USB/Bluetooth barcode scanners.
+- **Bluetooth Thermal Receipt Printing (ESC/POS)**: Tested with 58mm (2-inch) and 80mm (3-inch) Bluetooth thermal printers across Rugtek, TVS Electronics, POSiflex, Epson, and generic ESC/POS printers.
+- **Digital Khata & WhatsApp Payment Reminders**: Track customer credit (`udhaar`), record partial payments, and send 1-tap UPI payment links and bill receipts over WhatsApp.
+- **Bilingual Store Operations**: Supports English, Tamil (`மளிகை கடை பில்லிங் ஆப்`), and Kannada shopkeepers across India.
+
+## Transparent Pricing
+- **Free Forever Plan (₹0/month)**: Unlimited offline billing, camera barcode scanning, 58mm/80mm Bluetooth thermal printing, customer khata ledger, and local backup on 1 Android counter.
+- **Pro Cloud Plan (₹49/month)**: Encrypted cloud sync across devices, automated WhatsApp bill & khata recovery, multi-staff/owner remote dashboard, and priority setup support.
+
+## Key Website Pages
+- Homepage: https://myshop.sathishdev.in/
+- Interactive Web POS Demo: https://myshop.sathishdev.in/demo
+- Tamil Maligai Kadai Billing App: https://myshop.sathishdev.in/maligai-kadai-billing-app
+- Kirana Store Billing App: https://myshop.sathishdev.in/kirana-billing-app
+- Thermal Printer & Barcode Hardware Guide: https://myshop.sathishdev.in/hardware
+- Free Shopkeeper Business Tools Hub: https://myshop.sathishdev.in/tools
+- GST, Khata & Inventory Guides Hub: https://myshop.sathishdev.in/guides
+- Indian Grocery & Kirana HSN Code Directory: https://myshop.sathishdev.in/hsn-code
+
+## Free Online Shopkeeper Tools
+- UPI QR Code Generator for Shops: https://myshop.sathishdev.in/tools/upi-qr-code-generator
+- Free GST Invoice Builder: https://myshop.sathishdev.in/tools/invoice-generator
+- Printable Kirana & Maligai Bill Format: https://myshop.sathishdev.in/tools/kirana-bill-format
+- Indian GST Reverse & Inclusive Calculator: https://myshop.sathishdev.in/tools/gst-calculator
+- Instant GSTIN Checker & Validator: https://myshop.sathishdev.in/tools/gstin-checker
+- Grocery & FMCG HSN Code Finder: https://myshop.sathishdev.in/tools/hsn-code-finder
+- Custom Barcode & Price Label Maker: https://myshop.sathishdev.in/tools/barcode-generator
+- Kirana Retail Profit Margin & Reorder Calculator: https://myshop.sathishdev.in/tools/profit-margin-calculator
+
+## Android App & Support
+- Google Play Store: https://play.google.com/store/apps/details?id=com.sathishdev.myshop
+- Publisher: SathishDev (Tamil Nadu, India)
+- Support Phone / WhatsApp: +91 94882 50293
+- Support Email: sathishg.dev@gmail.com

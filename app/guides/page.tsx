@@ -6,9 +6,9 @@ import { SITE_URL } from "@/lib/constants";
 import { buildBreadcrumbSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Shopkeeper Guides: Switching from Vyapar, Udhaar Khata, GST & Printers | MyShop",
+  title: "Kirana Billing Guides: Vyapar, Khata, GST | MyShop",
   description:
-    "Step-by-step guides for Indian kirana and supermarket owners on migrating from Vyapar, managing udhaar khata, making GST bills, and setting up Bluetooth thermal printers.",
+    "Step-by-step guides for Indian kirana and grocery owners on switching from Vyapar, managing udhaar khata, GST billing, and Bluetooth printers.",
   alternates: { canonical: `${SITE_URL}/guides` },
 };
 

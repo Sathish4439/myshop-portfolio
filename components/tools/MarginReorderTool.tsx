@@ -26,10 +26,11 @@ export default function MarginReorderTool() {
         <h2 className="text-lg font-black text-slate-900">1. Margin &amp; Markup Calculator</h2>
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-black text-slate-700 uppercase mb-1">
+            <label htmlFor="margin-cost-price" className="block text-xs font-black text-slate-700 uppercase mb-1">
               Purchase / Cost (₹)
             </label>
             <input
+              id="margin-cost-price"
               type="number"
               min={0}
               value={costPrice}
@@ -38,10 +39,11 @@ export default function MarginReorderTool() {
             />
           </div>
           <div>
-            <label className="block text-xs font-black text-slate-700 uppercase mb-1">
+            <label htmlFor="margin-selling-price" className="block text-xs font-black text-slate-700 uppercase mb-1">
               Selling Price (₹)
             </label>
             <input
+              id="margin-selling-price"
               type="number"
               min={0}
               value={sellingPrice}
@@ -72,10 +74,11 @@ export default function MarginReorderTool() {
         <h2 className="text-lg font-black text-slate-900">2. Low-Stock Reorder Alert Level</h2>
         <div className="grid grid-cols-3 gap-3">
           <div>
-            <label className="block text-[11px] font-black text-slate-700 uppercase mb-1">
+            <label htmlFor="reorder-daily-sales" className="block text-[11px] font-black text-slate-700 uppercase mb-1">
               Units Sold / Day
             </label>
             <input
+              id="reorder-daily-sales"
               type="number"
               min={0}
               value={dailySales}
@@ -84,10 +87,11 @@ export default function MarginReorderTool() {
             />
           </div>
           <div>
-            <label className="block text-[11px] font-black text-slate-700 uppercase mb-1">
+            <label htmlFor="reorder-lead-days" className="block text-[11px] font-black text-slate-700 uppercase mb-1">
               Supplier Days
             </label>
             <input
+              id="reorder-lead-days"
               type="number"
               min={0}
               value={leadDays}
@@ -96,10 +100,11 @@ export default function MarginReorderTool() {
             />
           </div>
           <div>
-            <label className="block text-[11px] font-black text-slate-700 uppercase mb-1">
+            <label htmlFor="reorder-safety-buffer" className="block text-[11px] font-black text-slate-700 uppercase mb-1">
               Safety Buffer
             </label>
             <input
+              id="reorder-safety-buffer"
               type="number"
               min={0}
               value={safetyBuffer}

@@ -365,23 +365,29 @@ export default function DemoPage() {
                       {/* Quantity Toggles */}
                       <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
                         <button
+                          type="button"
                           onClick={() => updateQty(item.id, -1)}
-                          className="w-6 h-6 rounded-lg bg-white text-slate-700 flex items-center justify-center hover:bg-slate-200"
+                          aria-label={`Decrease quantity of ${item.name}`}
+                          className="w-7 h-7 rounded-lg bg-white text-slate-700 flex items-center justify-center hover:bg-slate-200"
                         >
                           <Minus className="w-3 h-3" />
                         </button>
                         <span className="w-5 text-center text-xs font-black text-slate-900">{item.qty}</span>
                         <button
+                          type="button"
                           onClick={() => updateQty(item.id, 1)}
-                          className="w-6 h-6 rounded-lg bg-white text-slate-700 flex items-center justify-center hover:bg-slate-200"
+                          aria-label={`Increase quantity of ${item.name}`}
+                          className="w-7 h-7 rounded-lg bg-white text-slate-700 flex items-center justify-center hover:bg-slate-200"
                         >
                           <Plus className="w-3 h-3" />
                         </button>
                       </div>
 
                       <button
+                        type="button"
                         onClick={() => removeFromCart(item.id)}
-                        className="text-slate-400 hover:text-red-500 p-1"
+                        aria-label={`Remove ${item.name} from cart`}
+                        className="text-slate-400 hover:text-red-500 p-1.5 min-w-[28px] min-h-[28px] flex items-center justify-center"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -603,8 +609,10 @@ export default function DemoPage() {
                   <span className="font-black text-slate-900 text-sm">WhatsApp Receipt Preview</span>
                 </div>
                 <button
+                  type="button"
                   onClick={() => setShowWhatsAppModal(false)}
-                  className="text-slate-400 hover:text-slate-600 text-sm font-bold"
+                  aria-label="Close WhatsApp preview modal"
+                  className="text-slate-400 hover:text-slate-600 text-sm font-bold p-1"
                 >
                   ✕
                 </button>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { TOOLS_REGISTRY, getToolBySlug } from "@/data/tools";
-import { SITE_URL } from "@/lib/constants";
+import { DEFAULT_OG_IMAGES, SITE_URL } from "@/lib/constants";
 import ToolShell from "@/components/tools/ToolShell";
 import UpiQrTool from "@/components/tools/UpiQrTool";
 import InvoiceBuilderTool from "@/components/tools/InvoiceBuilderTool";
@@ -34,6 +34,13 @@ export function generateMetadata({ params }: ToolPageProps): Metadata {
       description: tool.seoDescription,
       url: `${SITE_URL}/tools/${tool.slug}`,
       type: "website",
+      images: DEFAULT_OG_IMAGES,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: tool.seoTitle,
+      description: tool.seoDescription,
+      images: DEFAULT_OG_IMAGES.map((img) => img.url),
     },
   };
 }

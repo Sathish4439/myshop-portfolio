@@ -90,10 +90,11 @@ export default function BarcodeGeneratorTool() {
       <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4 print:hidden">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
           <div className="md:col-span-9">
-            <label className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-1.5">
+            <label htmlFor="barcode-raw-lines" className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-1.5">
               Enter Labels (One per line: Code, Product Name, Price)
             </label>
             <textarea
+              id="barcode-raw-lines"
               rows={4}
               value={rawLines}
               onChange={(e) => setRawLines(e.target.value)}
@@ -102,10 +103,11 @@ export default function BarcodeGeneratorTool() {
           </div>
           <div className="md:col-span-3 space-y-3">
             <div>
-              <label className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-1.5">
+              <label htmlFor="barcode-copies" className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-1.5">
                 Copies per item
               </label>
               <input
+                id="barcode-copies"
                 type="number"
                 min={1}
                 max={20}

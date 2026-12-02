@@ -20,8 +20,8 @@ export function generateMetadata({ params }: CityPageProps): Metadata {
   const c = getCityBySlug(params.city);
   if (!c) return {};
   return {
-    title: `Free Grocery & Kirana Billing Software in ${c.city} | MyShop POS`,
-    description: `Offline Android billing software for kirana, maligai kadai, and supermarket stores in ${c.city}, ${c.state}. Phone camera barcode scanner, Bluetooth thermal receipts & WhatsApp khata.`,
+    title: `Kirana Billing Software in ${c.city} | MyShop POS`,
+    description: `Offline Android billing software for kirana & grocery stores in ${c.city}, ${c.state}. Camera barcode, Bluetooth receipts & WhatsApp khata.`,
     keywords: [
       `billing software in ${c.city.toLowerCase()}`,
       `kirana billing app ${c.city.toLowerCase()}`,

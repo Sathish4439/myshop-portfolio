@@ -105,10 +105,11 @@ export default function AccountDeletionPage() {
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-xs font-black uppercase text-slate-700 tracking-wider mb-1.5">
+                  <label htmlFor="deletion-identifier" className="block text-xs font-black uppercase text-slate-700 tracking-wider mb-1.5">
                     Registered Mobile Number / Email *
                   </label>
                   <input
+                    id="deletion-identifier"
                     type="text"
                     required
                     placeholder="+91 98765 43210 or merchant@example.com"
@@ -119,10 +120,11 @@ export default function AccountDeletionPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-black uppercase text-slate-700 tracking-wider mb-1.5">
+                  <label htmlFor="deletion-store-name" className="block text-xs font-black uppercase text-slate-700 tracking-wider mb-1.5">
                     Store / Business Name (Optional)
                   </label>
                   <input
+                    id="deletion-store-name"
                     type="text"
                     placeholder="e.g. Kumar Grocery Store"
                     value={storeName}
@@ -132,10 +134,11 @@ export default function AccountDeletionPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-black uppercase text-slate-700 tracking-wider mb-1.5">
+                  <label htmlFor="deletion-reason" className="block text-xs font-black uppercase text-slate-700 tracking-wider mb-1.5">
                     Reason for Deletion (Optional)
                   </label>
                   <select
+                    id="deletion-reason"
                     value={reason}
                     onChange={(e) => setReason(e.target.value)}
                     className="w-full px-4 py-3 rounded-2xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium"

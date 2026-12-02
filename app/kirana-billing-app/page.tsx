@@ -17,9 +17,9 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Free Maligai Kadai & Kirana Billing App for Android — MyShop POS | 100% Offline",
+  title: "Free Kirana & Maligai Kadai Billing App | MyShop POS",
   description:
-    "Best free maligai kadai & kirana billing app for Android. 100% offline POS, phone camera barcode scanner, Bluetooth thermal printer support, digital khata & WhatsApp reminders. No subscription. Free on Google Play.",
+    "Best free offline kirana & maligai billing app for Android. Camera barcode scanner, Bluetooth thermal receipts, and WhatsApp khata reminders.",
   keywords: [
     "maligai kadai billing app",
     "kirana billing app free",

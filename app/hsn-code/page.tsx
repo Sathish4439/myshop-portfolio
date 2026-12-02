@@ -6,7 +6,7 @@ import { SITE_URL } from "@/lib/constants";
 import { buildBreadcrumbSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Grocery & Retail HSN Code List (Rice, Dal, Atta, Oil, Soap) | MyShop POS",
+  title: "Grocery & Kirana HSN Code List (GST Rates) | MyShop",
   description:
     "Quick reference HSN code and GST slab directory for Indian kirana, supermarket, bakery, and retail shopkeepers.",
   alternates: { canonical: `${SITE_URL}/hsn-code` },

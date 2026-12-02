@@ -22,7 +22,7 @@ export const TOOLS_REGISTRY: ToolRegistryItem[] = [
       "Create a scannable shop counter UPI QR code with your shop name and optional fixed amount. Download as a printable standee PNG.",
     seoTitle: "Free UPI QR Code Generator & Shop Standee Maker | MyShop POS",
     seoDescription:
-      "Generate a free UPI QR code and printable counter standee for your kirana or retail shop. Supports Google Pay, PhonePe, Paytm, and BHIM with optional fixed amount.",
+      "Create a free UPI QR code and printable counter standee for your shop. Supports Google Pay, PhonePe, Paytm, and BHIM with optional fixed amount.",
     keywords: ["upi qr code generator", "shop counter upi standee", "fixed amount upi qr", "kirana upi qr maker"],
     faqs: [
       {
@@ -42,7 +42,7 @@ export const TOOLS_REGISTRY: ToolRegistryItem[] = [
     category: "Bills & Documents",
     description:
       "Create and print A4 GST tax invoices with shop & buyer GSTIN, HSN codes, auto CGST+SGST or IGST split, and amount in words.",
-    seoTitle: "Free GST Invoice Generator Online (CGST, SGST, IGST & PDF Print) | MyShop",
+    seoTitle: "Free GST Invoice Builder (CGST, SGST & PDF) | MyShop",
     seoDescription:
       "Create GST-compliant A4 tax invoices online with HSN codes, CGST/SGST or IGST tax splits, and total in words. Free, no sign-up required.",
     keywords: ["gst invoice generator free", "online tax invoice maker india", "cgst sgst invoice pdf"],
@@ -64,7 +64,7 @@ export const TOOLS_REGISTRY: ToolRegistryItem[] = [
     category: "Bills & Documents",
     description:
       "Ready-to-edit grocery & maligai store bill template in English/Tamil with rice, dal, oil, and masala sample items. Print on A4 or receipt paper.",
-    seoTitle: "Kirana & Maligai Kadai Bill Format Free (Editable & Printable) | MyShop",
+    seoTitle: "Free Kirana & Maligai Bill Format (Printable) | MyShop",
     seoDescription:
       "Free editable kirana and maligai store cash memo and grocery bill format. Customize shop header, items, weights, and print immediately.",
     keywords: ["kirana bill format", "maligai kadai bill format", "grocery shop cash memo format"],
@@ -86,7 +86,7 @@ export const TOOLS_REGISTRY: ToolRegistryItem[] = [
     category: "GST & Compliance",
     description:
       "Add GST to base prices or extract base value and CGST/SGST/IGST from GST-inclusive MRP across 0%, 5%, 12%, 18%, and 28% slabs.",
-    seoTitle: "Free GST Calculator India (Add/Remove GST, CGST & SGST Split) | MyShop",
+    seoTitle: "Free GST Calculator India (Add/Remove GST) | MyShop",
     seoDescription:
       "Calculate inclusive and exclusive Indian GST amounts instantly across 5%, 12%, 18%, and 28% slabs with CGST, SGST, and IGST breakdowns.",
     keywords: ["gst calculator india", "inclusive gst calculator", "reverse gst calculator"],
@@ -108,7 +108,7 @@ export const TOOLS_REGISTRY: ToolRegistryItem[] = [
     category: "GST & Compliance",
     description:
       "Verify any 15-digit Indian GSTIN using official Mod-36 check-digit math and instantly extract state jurisdiction and PAN.",
-    seoTitle: "Free GSTIN Checker & Format Validator (Extract State & PAN) | MyShop",
+    seoTitle: "Free GSTIN Checker & Format Validator India | MyShop",
     seoDescription:
       "Validate any 15-character Indian GST number format and check digit instantly in your browser, and see state code and embedded PAN.",
     keywords: ["gstin checker", "gst number validator", "check gstin state code"],
@@ -130,7 +130,7 @@ export const TOOLS_REGISTRY: ToolRegistryItem[] = [
     category: "GST & Compliance",
     description:
       "Search common Indian kirana, supermarket, bakery, pharmacy, hardware, and apparel HSN & SAC headings with typical GST slabs.",
-    seoTitle: "Grocery & Retail HSN Code Finder (Rice, Dal, Oil, Biscuits & More) | MyShop",
+    seoTitle: "Grocery & Kirana HSN Code Finder (GST Rates) | MyShop",
     seoDescription:
       "Search HSN and SAC codes for common grocery, kirana, bakery, pharmacy, and hardware items with 1-click copy.",
     keywords: ["hsn code finder", "grocery hsn code list", "kirana items hsn code"],
@@ -152,7 +152,7 @@ export const TOOLS_REGISTRY: ToolRegistryItem[] = [
     category: "Labels & Inventory",
     description:
       "Generate crisp Code 128 or EAN-13 barcode labels with product name and price—formatted for A4 thermal or sticker sheet printing.",
-    seoTitle: "Free Barcode Generator Online (Code 128 & EAN-13 A4 Labels) | MyShop",
+    seoTitle: "Free Barcode Maker (Code 128 & EAN-13 Labels) | MyShop",
     seoDescription:
       "Create and print custom Code 128 and EAN-13 barcode labels with item name and MRP on A4 sheets for loose kirana, bakery, or gift items.",
     keywords: ["free barcode generator online", "code 128 label printer", "kirana loose item barcode maker"],
@@ -174,7 +174,7 @@ export const TOOLS_REGISTRY: ToolRegistryItem[] = [
     category: "Pricing & Margin",
     description:
       "Calculate real profit margin %, markup %, double-discount net price, and safe stock reorder point for fast-moving grocery items.",
-    seoTitle: "Retail Profit Margin, Markup & Stock Reorder Calculator | MyShop",
+    seoTitle: "Retail Profit Margin & Reorder Calculator | MyShop",
     seoDescription:
       "Free kirana profit margin, markup, discount, and stock reorder level calculator to prevent dead stock and underpriced sales.",
     keywords: ["profit margin calculator retail", "kirana margin vs markup", "reorder point calculator"],

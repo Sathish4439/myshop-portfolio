@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Free Grocery POS Simulator — Try MyShop Billing App Online",
+  title: "Free Grocery POS Demo — Try MyShop Billing Online",
   description:
-    "Try MyShop's grocery billing POS simulator online. Scan barcodes, add items, generate bills, and experience how the Android kirana billing app works — before you download.",
+    "Try MyShop's live grocery POS simulator online. Scan barcodes, build bills, print thermal receipts, and test offline kirana billing.",
   keywords: [
     "grocery billing demo",
     "pos simulator online",

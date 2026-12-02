@@ -37,6 +37,7 @@ export default function HsnFinderTool() {
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
+          aria-label="Search grocery product or HSN code"
           placeholder="Search product or HSN (e.g. rice, oil, biscuits, 1006, soap)..."
           className="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-600"
         />

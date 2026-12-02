@@ -26,7 +26,7 @@ export const GUIDES_REGISTRY: GuideArticle[] = [
     title: "How to Switch from Vyapar to MyShop Without Losing Your Data",
     summary:
       "Move your product catalog, selling prices, HSN codes, and opening stock from Vyapar to MyShop POS in four safe steps without interrupting daily billing.",
-    seoTitle: "How to Switch from Vyapar Without Losing Data (Step-by-Step) | MyShop",
+    seoTitle: "How to Switch from Vyapar Without Losing Data | MyShop",
     seoDescription:
       "Follow this 4-step guide to export your items and stock from Vyapar as Excel/CSV and import them cleanly into MyShop POS.",
     readTime: "4 min read",
@@ -63,7 +63,7 @@ export const GUIDES_REGISTRY: GuideArticle[] = [
     title: "How to Keep Digital Udhaar Khata & Collect Dues Faster on WhatsApp",
     summary:
       "Replace torn credit notebooks with automated per-customer credit ledgers, credit limits, and polite 1-tap WhatsApp reminders.",
-    seoTitle: "How to Keep Udhaar Khata for Your Grocery Shop (Digital Guide) | MyShop",
+    seoTitle: "How to Keep Udhaar Khata for Grocery Shops | MyShop",
     seoDescription:
       "Best practices for kirana shopkeepers to track customer udhaar, set credit limits, record part-payments, and collect dues politely on WhatsApp.",
     readTime: "3 min read",
@@ -100,7 +100,7 @@ export const GUIDES_REGISTRY: GuideArticle[] = [
     title: "How to Make a Proper GST Tax Invoice for Your Shop (CGST, SGST & IGST)",
     summary:
       "Everything a compliant Indian GST retail or B2B invoice must show—HSN length rules, CGST+SGST vs IGST state check, and amount in words.",
-    seoTitle: "How to Make a GST Bill for Your Shop: Step-by-Step Guide | MyShop",
+    seoTitle: "How to Make a GST Bill for Your Kirana Shop | MyShop",
     seoDescription:
       "Learn mandatory GST invoice fields, 4-digit vs 6-digit HSN rules, and when to charge CGST+SGST vs IGST for Indian shops.",
     readTime: "4 min read",
@@ -137,7 +137,7 @@ export const GUIDES_REGISTRY: GuideArticle[] = [
     title: "How to Connect Any 58mm or 80mm Bluetooth Thermal Printer in 3 Minutes",
     summary:
       "Step-by-step pairing and auto-print configuration for TVS, Everycom, NGX, HOIN, and generic ESC/POS Bluetooth printers on Android.",
-    seoTitle: "How to Connect a Bluetooth Thermal Printer for Billing on Android | MyShop",
+    seoTitle: "Connect Bluetooth Thermal Printer on Android | MyShop",
     seoDescription:
       "Step-by-step guide to pair 58mm and 80mm Bluetooth thermal receipt printers with your Android billing app and fix common connection errors.",
     readTime: "3 min read",

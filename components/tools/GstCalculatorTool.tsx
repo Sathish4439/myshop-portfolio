@@ -18,10 +18,11 @@ export default function GstCalculatorTool() {
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       <div className="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
         <div>
-          <label className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-1.5">
+          <label htmlFor="gst-calc-amount" className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-1.5">
             Amount (₹)
           </label>
           <input
+            id="gst-calc-amount"
             type="number"
             min={0}
             value={amount}

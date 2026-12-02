@@ -16,12 +16,28 @@ export function generateStaticParams() {
   return HSN_ENTRIES.map((e) => ({ slug: e.slug }));
 }
 
+function buildHsnSeoMeta(entry: (typeof HSN_ENTRIES)[number]) {
+  const shortItem = entry.item.split(" (")[0].trim();
+  const fullTitle = `HSN ${entry.hsn}: ${shortItem} GST Rate | MyShop`;
+  const title =
+    fullTitle.length <= 60
+      ? fullTitle
+      : `HSN ${entry.hsn} ${shortItem.slice(0, 36).trim()} | MyShop`;
+  const rawDesc = `GST HSN code ${entry.hsn} for ${shortItem} (${entry.typicalGst}). ${entry.description}`;
+  const description =
+    rawDesc.length <= 155
+      ? rawDesc
+      : `${rawDesc.slice(0, 152).replace(/\s+\S*$/, "")}...`;
+  return { title, description };
+}
+
 export function generateMetadata({ params }: HsnDetailProps): Metadata {
   const entry = getHsnBySlug(params.slug);
   if (!entry) return {};
+  const { title, description } = buildHsnSeoMeta(entry);
   return {
-    title: `HSN Code for ${entry.item}: ${entry.hsn} (${entry.typicalGst}) | MyShop`,
-    description: `GST HSN code ${entry.hsn} for ${entry.item}. ${entry.description} Typical GST rate: ${entry.typicalGst}.`,
+    title,
+    description,
     alternates: { canonical: `${SITE_URL}/hsn-code/${entry.slug}` },
   };
 }

@@ -4,6 +4,14 @@
  */
 
 export const SITE_URL = "https://myshop.sathishdev.in";
+export const DEFAULT_OG_IMAGES = [
+  {
+    url: `${SITE_URL}/images/screen-dashboard.png`,
+    width: 1200,
+    height: 630,
+    alt: "MyShop Billing & POS — Offline Android Kirana & Grocery Billing App",
+  },
+];
 export const APP_PACKAGE_ID = "com.sathishdev.myshop";
 export const PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.sathishdev.myshop";

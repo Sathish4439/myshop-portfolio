@@ -112,10 +112,11 @@ export default function UpiQrTool() {
 
         <div className="space-y-4">
           <div>
-            <label className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-1.5">
+            <label htmlFor="upi-vpa-id" className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-1.5">
               Your UPI ID (VPA) *
             </label>
             <input
+              id="upi-vpa-id"
               type="text"
               value={upiId}
               onChange={(e) => setUpiId(e.target.value)}
@@ -125,10 +126,11 @@ export default function UpiQrTool() {
           </div>
 
           <div>
-            <label className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-1.5">
+            <label htmlFor="upi-shop-name" className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-1.5">
               Shop / Payee Name
             </label>
             <input
+              id="upi-shop-name"
               type="text"
               value={shopName}
               onChange={(e) => setShopName(e.target.value)}
@@ -139,10 +141,11 @@ export default function UpiQrTool() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-1.5">
+              <label htmlFor="upi-fixed-amount" className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-1.5">
                 Fixed Amount ₹ (Optional)
               </label>
               <input
+                id="upi-fixed-amount"
                 type="number"
                 min={0}
                 value={amount}
@@ -152,10 +155,11 @@ export default function UpiQrTool() {
               />
             </div>
             <div>
-              <label className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-1.5">
+              <label htmlFor="upi-payment-note" className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-1.5">
                 Payment Note (Optional)
               </label>
               <input
+                id="upi-payment-note"
                 type="text"
                 value={note}
                 onChange={(e) => setNote(e.target.value)}

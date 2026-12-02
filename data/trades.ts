@@ -24,7 +24,7 @@ export const TRADES_REGISTRY: TradeLanding[] = [
       "Turn any Android phone or tablet into a laser-fast checkout counter. Scan packets via phone camera, hold busy carts, print 80mm thermal receipts, and track live inventory offline.",
     seoTitle: "Free Supermarket Billing App & POS for Android — MyShop POS",
     seoDescription:
-      "Fast Android billing software for Indian supermarkets and mini-marts. 0.2s camera barcode scanning, 80mm thermal printing, CSV catalog import, and offline SQLite speed.",
+      "Fast Android billing app for Indian supermarkets and mini-marts: 0.2s camera barcode scan, 80mm thermal print, CSV catalog import, and offline SQLite speed.",
     keywords: ["supermarket billing app android", "departmental store pos india", "free mini mart billing software"],
     problems: [
       { title: "Evening & Weekend Queues", desc: "Slow manual search slows down busy counters and pushes shoppers away." },
@@ -55,9 +55,9 @@ export const TRADES_REGISTRY: TradeLanding[] = [
     tamilHeadline: "பேக்கரி & ஸ்வீட் ஸ்டால் பில்லிங் + கேக் ஆர்டர் புக்கிங்!",
     subtitle:
       "Quick-tap tiles for fresh items without barcodes, weight or piece billing for sweets, custom cake advance bookings with thermal KOTs, and End-of-Day wastage tracking.",
-    seoTitle: "Bakery & Sweet Shop Billing App (Cake Orders, KOT & Weight) | MyShop",
+    seoTitle: "Bakery & Sweet Shop Billing App (KOT & Weight) | MyShop",
     seoDescription:
-      "Offline Android POS built for Indian bakeries and sweet shops: quick-sale tiles, custom birthday cake booking, advance tracking, thermal KOT printing, and EOD wastage.",
+      "Offline Android POS for Indian bakeries and sweet shops: quick-sale tiles, cake booking advances, thermal KOT print, and end-of-day wastage tracking.",
     keywords: ["bakery billing app android", "sweet shop billing software", "cake order booking app"],
     problems: [
       { title: "Fresh Items Have No Barcodes", desc: "Puffs, samosas, and pastries need instant 1-tap picture/tile buttons during rush hours." },
@@ -88,9 +88,9 @@ export const TRADES_REGISTRY: TradeLanding[] = [
     tamilHeadline: "காய்கறி & பழக்கடை பில்லிங் — எடை & ரூபாய் கணக்கு உடனே!",
     subtitle:
       "Built-in Smart Weight calculator with tare subtraction handles loose produce fast—even without internet at market stalls.",
-    seoTitle: "Fruit & Vegetable Shop Billing App (Weight & Amount Mode) | MyShop",
+    seoTitle: "Fruit & Vegetable Billing App (Amount-to-Weight) | MyShop",
     seoDescription:
-      "Fast mobile billing app for vegetable, fruit, and dairy shops in India. Calculate weight from ₹-amount, subtract basket tare weight, track daily hotel udhaar, and print offline.",
+      "Fast billing app for vegetable, fruit, and dairy shops in India. Calculate weight from rupee amount, subtract basket tare weight, and print receipts.",
     keywords: ["vegetable shop billing app", "fruit stall pos android", "loose weight billing software"],
     problems: [
       { title: "Manual Mental Math on Loose Weights", desc: "Customers ask for ₹30 coriander or 350g tomatoes, slowing down every sale." },
@@ -117,9 +117,9 @@ export const TRADES_REGISTRY: TradeLanding[] = [
     tamilHeadline: "மெடிக்கல் ஸ்டோர் பில்லிங் — பேட்ச் & எக்ஸ்பயரி தேதி கட்டுப்பாடு!",
     subtitle:
       "Batch-level inventory with FIFO (oldest-expiry-first) deduction, purchase inward entry, HSN/GST slabs, and monthly patient khata.",
-    seoTitle: "Medical Store Billing App with Batch & Expiry Tracking | MyShop",
+    seoTitle: "Medical Store Billing App (Batch & Expiry) | MyShop",
     seoDescription:
-      "Offline pharmacy and medical store billing app for Android with FIFO batch tracking, expiry date alerts, HSN/GST calculation, and regular patient credit ledgers.",
+      "Offline pharmacy billing app for Android with FIFO batch tracking, expiry alerts, HSN/GST billing, and regular patient credit ledgers.",
     keywords: ["medical store billing app", "pharmacy expiry tracking pos", "chemist billing software android"],
     problems: [
       { title: "Expired Strips Left on Shelf", desc: "Selling newer batches first leaves older medicine batches to expire silently." },
@@ -146,9 +146,9 @@ export const TRADES_REGISTRY: TradeLanding[] = [
     tamilHeadline: "மொத்த வியாபாரம் & விநியோகஸ்தர் பில்லிங் ஆப்!",
     subtitle:
       "Record inward purchase invoices, track supplier payables, bill retailers with credit limits, and export CSV/Excel profit reports.",
-    seoTitle: "Wholesale & Distributor Billing App (Purchase & Credit Ledger) | MyShop",
+    seoTitle: "Wholesale & Distributor Billing & Khata App | MyShop",
     seoDescription:
-      "Android POS & ledger app for wholesalers and small distributors. Manage supplier purchase invoices, retailer credit limits, WhatsApp reminders, and offline billing.",
+      "Android POS and ledger app for wholesalers and small distributors: purchase invoices, retailer credit limits, WhatsApp reminders & offline billing.",
     keywords: ["wholesale billing app android", "distributor credit management app", "supplier purchase ledger app"],
     problems: [
       { title: "Uncontrolled Retailer Credit", desc: "Retailer dues balloon when credit limits aren't checked at billing time." },

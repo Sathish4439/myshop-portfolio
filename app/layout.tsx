@@ -1,10 +1,25 @@
 import type { Metadata, Viewport } from "next";
+import { Plus_Jakarta_Sans, Noto_Sans_Tamil } from "next/font/google";
 import Script from "next/script";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MobileStickyInstallBar from "@/components/MobileStickyInstallBar";
 import FloatingSupportWidget from "@/components/FloatingSupportWidget";
 import "./globals.css";
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+const notoSansTamil = Noto_Sans_Tamil({
+  subsets: ["tamil"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-tamil",
+  display: "swap",
+});
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -15,9 +30,9 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://myshop.sathishdev.in"),
-  title: "Free Grocery Billing App for Android — MyShop POS | 100% Offline",
+  title: "Free Grocery Billing App — MyShop Offline Kirana POS",
   description:
-    "Free offline grocery billing app for kirana, maligai kadai & provision stores. Offline Android POS, camera barcode scanner, Bluetooth thermal receipt printing, digital khata & WhatsApp reminders. Free counter plan forever with optional ₹49/mo Pro Cloud backup.",
+    "Free offline Android grocery billing app with phone camera barcode scanner, Bluetooth thermal receipts, and WhatsApp khata for kirana & maligai shops.",
   keywords: [
     "மளிகைக் கடை பில்லிங் ஆப்",
     "maligai kadai billing app",
@@ -55,9 +70,9 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: "https://myshop.sathishdev.in",
     siteName: "MyShop POS",
-    title: "MyShop — Free Offline Grocery Billing & POS App for Android",
+    title: "Free Grocery Billing App — MyShop Offline Kirana POS",
     description:
-      "Save ₹34,000+ on bulky computers. Bill in 3 seconds, scan barcodes with your camera, print Bluetooth receipts, and manage customer credit on your Android phone.",
+      "Free offline Android grocery billing app with phone camera barcode scanner, Bluetooth thermal receipts, and WhatsApp khata for kirana & maligai shops.",
     images: [
       {
         url: "https://myshop.sathishdev.in/images/screen-dashboard.png",
@@ -69,9 +84,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "MyShop • 100% Offline Grocery Billing App",
+    title: "Free Grocery Billing App — MyShop Offline Kirana POS",
     description:
-      "Turn your phone into a smart billing machine. Free download on Google Play Store.",
+      "Free offline Android grocery billing app with phone camera barcode scanner, Bluetooth thermal receipts, and WhatsApp khata.",
     images: ["https://myshop.sathishdev.in/images/screen-dashboard.png"],
   },
   alternates: {
@@ -239,14 +254,8 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en">
+    <html lang="en" className={`${plusJakartaSans.variable} ${notoSansTamil.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Noto+Sans+Tamil:wght@500;600;700;800&family=Noto+Sans+Kannada:wght@500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
         <meta name="google-play-app" content="app-id=com.sathishdev.myshop" />
         <script
           type="application/ld+json"
@@ -266,8 +275,14 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen flex flex-col justify-between antialiased selection:bg-emerald-500 selection:text-white">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-emerald-700 focus:text-white focus:font-black focus:text-xs focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
         <Navbar />
-        <main className="flex-1 pb-16 md:pb-0">{children}</main>
+        <main id="main-content" className="flex-1 pb-16 md:pb-0">{children}</main>
         <Footer />
         <MobileStickyInstallBar />
         <FloatingSupportWidget />

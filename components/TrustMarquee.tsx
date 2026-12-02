@@ -12,19 +12,45 @@ const TRUST_ITEMS = [
   "Zero Ads",
 ];
 
-/** Horizontal capability strip highlighting MyShop's core counter advantages. */
+/**
+ * Renders one track of capability badges for the infinite marquee.
+ */
+function MarqueeTrack({ hidden = false, trackKey }: { hidden?: boolean; trackKey: string }) {
+  return (
+    <div
+      aria-hidden={hidden || undefined}
+      className="flex shrink-0 items-center gap-8 pr-8 text-xs font-extrabold text-emerald-100"
+    >
+      {TRUST_ITEMS.map((item) => (
+        <span
+          key={`${trackKey}-${item}`}
+          className="inline-flex items-center gap-1.5 whitespace-nowrap"
+        >
+          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+          <span>{item}</span>
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/** Horizontal capability marquee scrolling continuously across MyShop's core counter advantages. */
 export default function TrustMarquee() {
   return (
-    <div className="bg-emerald-950 border-y border-emerald-800/70 py-3 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-extrabold text-emerald-100">
-          {TRUST_ITEMS.map((item) => (
-            <span key={item} className="inline-flex items-center gap-1.5 whitespace-nowrap">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-              <span>{item}</span>
-            </span>
-          ))}
-        </div>
+    <div className="marquee-container relative bg-emerald-950 border-y border-emerald-800/70 py-3 overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 sm:w-16 bg-gradient-to-r from-emerald-950 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 sm:w-16 bg-gradient-to-l from-emerald-950 to-transparent"
+      />
+      <div className="animate-marquee">
+        <MarqueeTrack trackKey="t1" />
+        <MarqueeTrack trackKey="t2" hidden />
+        <MarqueeTrack trackKey="t3" hidden />
+        <MarqueeTrack trackKey="t4" hidden />
       </div>
     </div>
   );

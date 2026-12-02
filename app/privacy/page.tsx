@@ -5,7 +5,7 @@ import { ShieldCheck, Lock, Smartphone, Database, CheckCircle2 } from "lucide-re
 export const metadata: Metadata = {
   title: "Privacy Policy • MyShop POS",
   description:
-    "Official Privacy Policy for MyShop – Grocery Billing & POS (com.sathishdev.myshop). We respect your privacy: 100% offline local SQLite storage with zero third-party data tracking.",
+    "Official Privacy Policy for MyShop Grocery Billing & POS (com.sathishdev.myshop): 100% offline local SQLite storage with zero ad tracking.",
   alternates: {
     canonical: "https://myshop.sathishdev.in/privacy",
   },

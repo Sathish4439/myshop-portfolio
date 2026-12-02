@@ -1,4 +1,11 @@
-import { SITE_URL, PLAY_STORE_URL, PORTFOLIO_URL, SUPPORT_EMAIL } from "./constants";
+import type { Metadata } from "next";
+import {
+  DEFAULT_OG_IMAGES,
+  SITE_URL,
+  PLAY_STORE_URL,
+  PORTFOLIO_URL,
+  SUPPORT_EMAIL,
+} from "./constants";
 
 export interface BreadcrumbItem {
   name: string;
@@ -66,6 +73,44 @@ export function buildWebAppSchema(params: {
       name: "MyShop POS",
       url: SITE_URL,
       email: SUPPORT_EMAIL,
+    },
+  };
+}
+
+export interface PageMetadataOptions {
+  title: string;
+  description: string;
+  path: string;
+  keywords?: string[];
+  type?: "website" | "article";
+  images?: typeof DEFAULT_OG_IMAGES;
+  robots?: Metadata["robots"];
+}
+
+/** Builds complete Next.js metadata with aligned canonical, Open Graph, and Twitter Card tags. */
+export function buildPageMetadata(opts: PageMetadataOptions): Metadata {
+  const canonicalUrl = opts.path === "/" ? SITE_URL : `${SITE_URL}${opts.path}`;
+  const ogImages = opts.images ?? DEFAULT_OG_IMAGES;
+  return {
+    title: opts.title,
+    description: opts.description,
+    ...(opts.keywords ? { keywords: opts.keywords } : {}),
+    ...(opts.robots ? { robots: opts.robots } : {}),
+    alternates: { canonical: canonicalUrl },
+    openGraph: {
+      type: opts.type ?? "website",
+      locale: "en_IN",
+      siteName: "MyShop POS",
+      title: opts.title,
+      description: opts.description,
+      url: canonicalUrl,
+      images: ogImages,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: opts.title,
+      description: opts.description,
+      images: ogImages.map((img) => img.url),
     },
   };
 }

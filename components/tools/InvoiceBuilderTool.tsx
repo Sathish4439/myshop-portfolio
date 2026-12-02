@@ -156,12 +156,14 @@ export default function InvoiceBuilderTool({ mode }: InvoiceBuilderToolProps) {
               type="text"
               value={shopName}
               onChange={(e) => setShopName(e.target.value)}
+              aria-label="Shop name"
               className="w-full text-xl font-black text-slate-900 border-b border-transparent hover:border-slate-300 focus:border-emerald-600 focus:outline-none py-0.5"
             />
             <input
               type="text"
               value={shopAddress}
               onChange={(e) => setShopAddress(e.target.value)}
+              aria-label="Shop address"
               className="w-full text-xs font-medium text-slate-600 border-b border-transparent hover:border-slate-300 focus:border-emerald-600 focus:outline-none py-0.5"
             />
             <div className="flex flex-wrap gap-4 text-xs">
@@ -193,8 +195,9 @@ export default function InvoiceBuilderTool({ mode }: InvoiceBuilderToolProps) {
               {gstEnabled ? "TAX INVOICE" : "RETAIL BILL / CASH MEMO"}
             </div>
             <div className="flex md:justify-end items-center gap-2 text-xs font-bold text-slate-700">
-              <span>Bill No:</span>
+              <label htmlFor="invoice-bill-no">Bill No:</label>
               <input
+                id="invoice-bill-no"
                 type="text"
                 value={invoiceNo}
                 onChange={(e) => setInvoiceNo(e.target.value)}
@@ -202,8 +205,9 @@ export default function InvoiceBuilderTool({ mode }: InvoiceBuilderToolProps) {
               />
             </div>
             <div className="flex md:justify-end items-center gap-2 text-xs font-bold text-slate-700">
-              <span>Date:</span>
+              <label htmlFor="invoice-bill-date">Date:</label>
               <input
+                id="invoice-bill-date"
                 type="date"
                 value={invoiceDate}
                 onChange={(e) => setInvoiceDate(e.target.value)}
@@ -216,8 +220,11 @@ export default function InvoiceBuilderTool({ mode }: InvoiceBuilderToolProps) {
         {/* Buyer Info */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
           <div>
-            <div className="text-[10px] font-black uppercase text-slate-500">Bill To / Customer</div>
+            <label htmlFor="invoice-buyer-name" className="block text-[10px] font-black uppercase text-slate-500">
+              Bill To / Customer
+            </label>
             <input
+              id="invoice-buyer-name"
               type="text"
               value={buyerName}
               onChange={(e) => setBuyerName(e.target.value)}
@@ -226,8 +233,11 @@ export default function InvoiceBuilderTool({ mode }: InvoiceBuilderToolProps) {
           </div>
           {gstEnabled && (
             <div>
-              <div className="text-[10px] font-black uppercase text-slate-500">Buyer GSTIN (Optional for B2B)</div>
+              <label htmlFor="invoice-buyer-gstin" className="block text-[10px] font-black uppercase text-slate-500">
+                Buyer GSTIN (Optional for B2B)
+              </label>
               <input
+                id="invoice-buyer-gstin"
                 type="text"
                 value={buyerGstin}
                 onChange={(e) => setBuyerGstin(e.target.value.toUpperCase())}
@@ -254,7 +264,7 @@ export default function InvoiceBuilderTool({ mode }: InvoiceBuilderToolProps) {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200">
-              {items.map((item) => {
+              {items.map((item, idx) => {
                 const lineSub = item.qty * item.rate;
                 const lineTax = gstEnabled ? (lineSub * item.gstPct) / 100 : 0;
                 const lineTotal = lineSub + lineTax;
@@ -265,6 +275,7 @@ export default function InvoiceBuilderTool({ mode }: InvoiceBuilderToolProps) {
                         type="text"
                         value={item.name}
                         onChange={(e) => updateItem(item.id, "name", e.target.value)}
+                        aria-label={`Item ${idx + 1} description`}
                         className="w-full font-bold text-slate-900 focus:outline-none border-b border-transparent focus:border-emerald-500"
                       />
                     </td>
@@ -274,6 +285,7 @@ export default function InvoiceBuilderTool({ mode }: InvoiceBuilderToolProps) {
                           type="text"
                           value={item.hsn}
                           onChange={(e) => updateItem(item.id, "hsn", e.target.value)}
+                          aria-label={`Item ${idx + 1} HSN code`}
                           className="w-16 font-mono text-slate-700 focus:outline-none"
                         />
                       </td>
@@ -285,6 +297,7 @@ export default function InvoiceBuilderTool({ mode }: InvoiceBuilderToolProps) {
                         min={0}
                         value={item.qty}
                         onChange={(e) => updateItem(item.id, "qty", parseFloat(e.target.value) || 0)}
+                        aria-label={`Item ${idx + 1} quantity`}
                         className="w-14 text-right font-mono font-bold text-slate-900 focus:outline-none"
                       />
                     </td>
@@ -293,6 +306,7 @@ export default function InvoiceBuilderTool({ mode }: InvoiceBuilderToolProps) {
                         type="text"
                         value={item.unit}
                         onChange={(e) => updateItem(item.id, "unit", e.target.value)}
+                        aria-label={`Item ${idx + 1} unit`}
                         className="w-12 text-slate-600 font-semibold focus:outline-none"
                       />
                     </td>
@@ -303,6 +317,7 @@ export default function InvoiceBuilderTool({ mode }: InvoiceBuilderToolProps) {
                         min={0}
                         value={item.rate}
                         onChange={(e) => updateItem(item.id, "rate", parseFloat(e.target.value) || 0)}
+                        aria-label={`Item ${idx + 1} rate in rupees`}
                         className="w-20 text-right font-mono font-bold text-slate-900 focus:outline-none"
                       />
                     </td>
@@ -311,6 +326,7 @@ export default function InvoiceBuilderTool({ mode }: InvoiceBuilderToolProps) {
                         <select
                           value={item.gstPct}
                           onChange={(e) => updateItem(item.id, "gstPct", parseFloat(e.target.value))}
+                          aria-label={`Item ${idx + 1} GST percentage`}
                           className="font-mono font-bold text-slate-700 bg-transparent focus:outline-none"
                         >
                           {[0, 5, 12, 18, 28].map((r) => (

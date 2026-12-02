@@ -4,9 +4,9 @@ import Link from "next/link";
 import { Printer, Bluetooth, CheckCircle2, ShieldCheck, Download, Smartphone, HelpCircle, ArrowRight, Zap, RefreshCw } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Best Bluetooth Thermal Printers for Kirana Billing — MyShop Hardware Guide",
+  title: "Bluetooth Thermal Printers for Kirana Billing | MyShop",
   description:
-    "Complete compatibility guide for Bluetooth thermal printers with MyShop kirana billing app. Tested with TVS, Everycom, NGX, POSIFLEX, HOIN 58mm & 80mm ESC/POS printers. Step-by-step Android setup guide.",
+    "Compatible 58mm & 80mm Bluetooth thermal printers for MyShop kirana billing app. Tested with TVS, Everycom, NGX, POSIFLEX & HOIN on Android.",
   keywords: [
     "bluetooth thermal printer billing app",
     "58mm thermal printer grocery",
