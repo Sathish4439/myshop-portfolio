@@ -37,9 +37,9 @@ export const metadata: Metadata = {
     canonical: "https://myshop.sathishdev.in/kirana-billing-app",
   },
   openGraph: {
-    title: "Free Maligai Kadai & Kirana Billing App for Android — MyShop POS",
+    title: "Free Kirana & Maligai Kadai Billing App | MyShop POS",
     description:
-      "Turn your Android phone into a maligai kadai & kirana billing machine. 100% offline, camera barcode scanning, Bluetooth receipts, digital khata. Zero subscription. Free forever.",
+      "Best free offline kirana & maligai billing app for Android. Camera barcode scanner, Bluetooth thermal receipts, and WhatsApp khata reminders.",
     url: "https://myshop.sathishdev.in/kirana-billing-app",
     images: [
       {
@@ -49,6 +49,13 @@ export const metadata: Metadata = {
         alt: "MyShop Maligai Kadai & Kirana Billing App POS Screen",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Free Kirana & Maligai Kadai Billing App | MyShop POS",
+    description:
+      "Best free offline kirana & maligai billing app for Android. Camera barcode scanner, Bluetooth thermal receipts, and WhatsApp khata reminders.",
+    images: ["https://myshop.sathishdev.in/images/screen-pos-billing.png"],
   },
 };
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { TOOLS_REGISTRY, getToolBySlug } from "@/data/tools";
-import { DEFAULT_OG_IMAGES, SITE_URL } from "@/lib/constants";
+import { buildPageMetadata } from "@/lib/seo";
 import ToolShell from "@/components/tools/ToolShell";
 import UpiQrTool from "@/components/tools/UpiQrTool";
 import InvoiceBuilderTool from "@/components/tools/InvoiceBuilderTool";
@@ -22,27 +22,12 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: ToolPageProps): Metadata {
   const tool = getToolBySlug(params.slug);
   if (!tool) return {};
-  return {
+  return buildPageMetadata({
     title: tool.seoTitle,
     description: tool.seoDescription,
     keywords: tool.keywords,
-    alternates: {
-      canonical: `${SITE_URL}/tools/${tool.slug}`,
-    },
-    openGraph: {
-      title: tool.seoTitle,
-      description: tool.seoDescription,
-      url: `${SITE_URL}/tools/${tool.slug}`,
-      type: "website",
-      images: DEFAULT_OG_IMAGES,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: tool.seoTitle,
-      description: tool.seoDescription,
-      images: DEFAULT_OG_IMAGES.map((img) => img.url),
-    },
-  };
+    path: `/tools/${tool.slug}`,
+  });
 }
 
 function renderToolWidget(slug: string) {

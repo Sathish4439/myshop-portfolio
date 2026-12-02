@@ -44,9 +44,9 @@ export const metadata: Metadata = {
     canonical: "https://myshop.sathishdev.in/maligai-kadai-billing-app",
   },
   openGraph: {
-    title: "மளிகைக் கடை பில்லிங் ஆப் — MyShop POS (100% Free Offline)",
+    title: "மளிகைக் கடை பில்லிங் ஆப் — MyShop Free Offline POS",
     description:
-      "உங்கள் ஆண்ட்ராய்டு போனை ஸ்மார்ட் மளிகைக் கடை பில்லிங் மெஷினாக மாற்றுங்கள்! கம்ப்யூட்டர் தேவையில்லை, இன்டர்நெட் தேவையில்லை. 100% இலவசம்.",
+      "தமிழ்நாடு மளிகைக் கடைகளுக்கான இலவச ஆஃப்லைன் ஆண்ட்ராய்டு பில்லிங் ஆப். போன் கேமரா பார்கோடு, ப்ளூடூத் பிரிண்டர் & வாட்ஸ்அப் கடன் கணக்கு.",
     url: "https://myshop.sathishdev.in/maligai-kadai-billing-app",
     images: [
       {
@@ -56,6 +56,13 @@ export const metadata: Metadata = {
         alt: "MyShop மளிகைக் கடை பில்லிங் ஆப் ஸ்கிரீன்",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "மளிகைக் கடை பில்லிங் ஆப் — MyShop Free Offline POS",
+    description:
+      "தமிழ்நாடு மளிகைக் கடைகளுக்கான இலவச ஆஃப்லைன் ஆண்ட்ராய்டு பில்லிங் ஆப். போன் கேமரா பார்கோடு, ப்ளூடூத் பிரிண்டர் & வாட்ஸ்அப் கடன் கணக்கு.",
+    images: ["https://myshop.sathishdev.in/images/screen-pos-billing.png"],
   },
 };
 

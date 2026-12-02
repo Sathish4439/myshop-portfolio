@@ -3,7 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { Printer, Bluetooth, CheckCircle2, ShieldCheck, Download, Smartphone, HelpCircle, ArrowRight, Zap, RefreshCw } from "lucide-react";
 
-export const metadata: Metadata = {
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
   title: "Bluetooth Thermal Printers for Kirana Billing | MyShop",
   description:
     "Compatible 58mm & 80mm Bluetooth thermal printers for MyShop kirana billing app. Tested with TVS, Everycom, NGX, POSIFLEX & HOIN on Android.",
@@ -16,12 +18,10 @@ export const metadata: Metadata = {
     "everycom ec 58 billing setup",
     "ngx bluetooth printer kirana",
     "esc pos printer android setup",
-    "bluetooth printer billing android india"
+    "bluetooth printer billing android india",
   ],
-  alternates: {
-    canonical: "https://myshop.sathishdev.in/hardware",
-  },
-};
+  path: "/hardware",
+});
 
 export default function HardwarePage() {
   const breadcrumbSchema = {

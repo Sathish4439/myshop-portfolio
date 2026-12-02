@@ -2,18 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FileText, ShieldCheck } from "lucide-react";
 
-export const metadata: Metadata = {
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
   title: "Terms of Service • MyShop POS",
   description:
     "Terms of Service governing the use of MyShop – Grocery Billing & POS application for Android and myshop.sathishdev.in.",
-  alternates: {
-    canonical: "https://myshop.sathishdev.in/terms",
-  },
+  path: "/terms",
   robots: {
     index: false,
     follow: false,
   },
-};
+});
 
 export default function TermsPage() {
   return (

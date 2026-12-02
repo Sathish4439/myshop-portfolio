@@ -3,14 +3,14 @@ import Link from "next/link";
 import { Search, ArrowRight } from "lucide-react";
 import { HSN_ENTRIES } from "@/data/hsnCodes";
 import { SITE_URL } from "@/lib/constants";
-import { buildBreadcrumbSchema } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Grocery & Kirana HSN Code List (GST Rates) | MyShop",
   description:
     "Quick reference HSN code and GST slab directory for Indian kirana, supermarket, bakery, and retail shopkeepers.",
-  alternates: { canonical: `${SITE_URL}/hsn-code` },
-};
+  path: "/hsn-code",
+});
 
 export default function HsnDirectoryPage() {
   const breadcrumbSchema = buildBreadcrumbSchema([

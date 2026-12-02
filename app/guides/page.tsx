@@ -3,14 +3,14 @@ import Link from "next/link";
 import { BookOpen, ArrowRight } from "lucide-react";
 import { GUIDES_REGISTRY } from "@/data/guides";
 import { SITE_URL } from "@/lib/constants";
-import { buildBreadcrumbSchema } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Kirana Billing Guides: Vyapar, Khata, GST | MyShop",
   description:
     "Step-by-step guides for Indian kirana and grocery owners on switching from Vyapar, managing udhaar khata, GST billing, and Bluetooth printers.",
-  alternates: { canonical: `${SITE_URL}/guides` },
-};
+  path: "/guides",
+});
 
 export default function GuidesHubPage() {
   const breadcrumbSchema = buildBreadcrumbSchema([

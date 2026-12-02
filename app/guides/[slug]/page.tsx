@@ -4,7 +4,12 @@ import { notFound } from "next/navigation";
 import { ArrowRight, Download } from "lucide-react";
 import { GUIDES_REGISTRY, getGuideBySlug } from "@/data/guides";
 import { PLAY_STORE_URL, SITE_URL } from "@/lib/constants";
-import { buildArticleSchema, buildBreadcrumbSchema, buildFaqSchema } from "@/lib/seo";
+import {
+  buildArticleSchema,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildPageMetadata,
+} from "@/lib/seo";
 
 interface GuideDetailProps {
   params: { slug: string };
@@ -19,11 +24,12 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: GuideDetailProps): Metadata {
   const g = getGuideBySlug(params.slug);
   if (!g) return {};
-  return {
+  return buildPageMetadata({
     title: g.seoTitle,
     description: g.seoDescription,
-    alternates: { canonical: `${SITE_URL}/guides/${g.slug}` },
-  };
+    path: `/guides/${g.slug}`,
+    type: "article",
+  });
 }
 
 export default function GuideDetailPage({ params }: GuideDetailProps) {

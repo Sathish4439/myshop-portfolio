@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { MapPin, Download, CheckCircle2, Phone, ArrowRight } from "lucide-react";
 import { CITIES_REGISTRY, getCityBySlug } from "@/data/cities";
 import { PLAY_STORE_URL, SITE_URL, SUPPORT_PHONE_DISPLAY, SUPPORT_WHATSAPP_URL } from "@/lib/constants";
-import { buildBreadcrumbSchema } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 
 interface CityPageProps {
   params: { city: string };
@@ -19,7 +19,7 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: CityPageProps): Metadata {
   const c = getCityBySlug(params.city);
   if (!c) return {};
-  return {
+  return buildPageMetadata({
     title: `Kirana Billing Software in ${c.city} | MyShop POS`,
     description: `Offline Android billing software for kirana & grocery stores in ${c.city}, ${c.state}. Camera barcode, Bluetooth receipts & WhatsApp khata.`,
     keywords: [
@@ -28,8 +28,8 @@ export function generateMetadata({ params }: CityPageProps): Metadata {
       `supermarket pos ${c.city.toLowerCase()}`,
       `maligai kadai billing app ${c.city.toLowerCase()}`,
     ],
-    alternates: { canonical: `${SITE_URL}/billing-software/${c.slug}` },
-  };
+    path: `/billing-software/${c.slug}`,
+  });
 }
 
 export default function CityLandingPage({ params }: CityPageProps) {

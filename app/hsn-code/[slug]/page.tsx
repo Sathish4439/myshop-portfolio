@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Download, ArrowRight } from "lucide-react";
 import { HSN_ENTRIES, getHsnBySlug } from "@/data/hsnCodes";
 import { PLAY_STORE_URL, SITE_URL } from "@/lib/constants";
-import { buildBreadcrumbSchema } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 
 interface HsnDetailProps {
   params: { slug: string };
@@ -35,11 +35,11 @@ export function generateMetadata({ params }: HsnDetailProps): Metadata {
   const entry = getHsnBySlug(params.slug);
   if (!entry) return {};
   const { title, description } = buildHsnSeoMeta(entry);
-  return {
+  return buildPageMetadata({
     title,
     description,
-    alternates: { canonical: `${SITE_URL}/hsn-code/${entry.slug}` },
-  };
+    path: `/hsn-code/${entry.slug}`,
+  });
 }
 
 export default function HsnDetailPage({ params }: HsnDetailProps) {

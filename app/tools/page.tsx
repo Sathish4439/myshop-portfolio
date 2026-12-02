@@ -3,16 +3,14 @@ import Link from "next/link";
 import { ArrowRight, Wrench, ShieldCheck, Download } from "lucide-react";
 import { TOOLS_REGISTRY } from "@/data/tools";
 import { PLAY_STORE_URL, SITE_URL } from "@/lib/constants";
-import { buildBreadcrumbSchema } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Free Kirana Shop Tools: GST, UPI QR, HSN | MyShop",
   description:
     "8 free browser tools for Indian shopkeepers: UPI QR standee maker, GST invoice builder, GST calculator, GSTIN validator, HSN finder & barcode maker.",
-  alternates: {
-    canonical: `${SITE_URL}/tools`,
-  },
-};
+  path: "/tools",
+});
 
 const CATEGORIES = [
   "Bills & Documents",

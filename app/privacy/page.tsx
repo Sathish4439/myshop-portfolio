@@ -2,18 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ShieldCheck, Lock, Smartphone, Database, CheckCircle2 } from "lucide-react";
 
-export const metadata: Metadata = {
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy • MyShop POS",
   description:
     "Official Privacy Policy for MyShop Grocery Billing & POS (com.sathishdev.myshop): 100% offline local SQLite storage with zero ad tracking.",
-  alternates: {
-    canonical: "https://myshop.sathishdev.in/privacy",
-  },
+  path: "/privacy",
   robots: {
     index: false,
     follow: false,
   },
-};
+});
 
 export default function PrivacyPage() {
   return (
